@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:ikt205g26v_01_flutter/pages/home.dart';
 import 'package:ikt205g26v_01_flutter/storage/shared_notes.dart';
 
 void main() async {
@@ -14,6 +15,15 @@ class App extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(title: 'FastNotes');
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      title: 'FastNotes',
+      theme: ThemeData(
+        brightness: Brightness.light,
+        colorScheme: ColorScheme.fromSeed(seedColor: Colors.indigo, brightness: Brightness.light),
+        useMaterial3: true,
+      ),
+      home: HomePage(),
+    );
   }
 }
