@@ -1,6 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:ikt205g26v_01_flutter/storage/shared_notes.dart';
 
-void main() {
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+
+  await SharedNotes().init();
+
   runApp(const App());
 }
 
