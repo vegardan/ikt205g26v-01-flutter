@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:ikt205g26v_01_flutter/pages/details.dart';
 import 'package:ikt205g26v_01_flutter/storage/note.dart';
 import 'package:ikt205g26v_01_flutter/storage/shared_notes.dart';
 
@@ -78,7 +79,13 @@ class _NoteListWidgetState extends State<NoteListWidget> {
 
                 refresh();
               },
-              child: ListTile(title: Text(note.title), subtitle: Text(note.description)),
+              child: ListTile(
+                title: Text(note.title, maxLines: 1, overflow: TextOverflow.ellipsis),
+                subtitle: Text(note.description, maxLines: 1, overflow: TextOverflow.ellipsis),
+                onTap: () async {
+                  await Navigator.of(context).push(MaterialPageRoute(builder: (context) => DetailsPage(note)));
+                },
+              ),
             );
           },
         );
